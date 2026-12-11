@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1512">
+  <meta name="description" content="A tiny living night. Observe, gather and release a colony of virtual fireflies.">
+  <title>Noctiluca — A field of living light</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="observatory" aria-label="Noctiluca firefly observatory">
+    <canvas id="field" aria-label="Animated firefly meadow. Tap or hold to interact with the lights."></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="masthead">
+      <div class="specimen"><span class="specimen-mark" aria-hidden="true">✳</span><span>FIELD NOTES<br><span class="muted">N° 001 / LIVING LIGHT</span></span></div>
+      <div class="wordmark"><h1>Noctiluca<span>.</span></h1><p>A field of living light</p></div>
+      <div class="status"><span class="status-dot"></span><span id="night-status">HABITAT ACTIVE</span></div>
+    </header>
+    <aside class="annotation"><div class="eyebrow">01 — THE MEADOW</div><p>Night is never<br>entirely still.</p><span>Move gently. The light follows.</span></aside>
+    <aside class="specimen-note" aria-hidden="true"><span class="eyebrow">COLONY / OBSERVATION</span><span class="rule"></span><span>Bioluminescence<br><i>in motion.</i></span></aside>
+    <section class="instrument" aria-label="Habitat controls">
+      <div class="readouts"><div><span class="eyebrow">IN THE WILD</span><output id="wild">072</output></div><div class="held"><span class="eyebrow">IN YOUR JAR</span><output id="held">00</output></div><button id="release" class="release" disabled>Release <span aria-hidden="true">↗</span></button></div>
+      <div class="tools">
+        <div class="mode" role="group" aria-label="Interaction mode">
+          <button data-mode="lure" aria-pressed="true"><span aria-hidden="true">◉</span> Lure</button>
+          <button data-mode="scatter" aria-pressed="false"><span aria-hidden="true">✳</span> Scatter</button>
+          <button data-mode="catch" aria-pressed="false"><span aria-hidden="true">⊙</span> Catch</button>
+        </div>
+        <div class="secondary"><button id="mic" aria-pressed="false" title="Respond to microphone sound"><span aria-hidden="true">≋</span> <span>Listen</span></button><button id="pause" aria-pressed="false" title="Pause or resume"><span id="pause-symbol" aria-hidden="true">Ⅱ</span> <span id="pause-label">Pause</span></button><button id="settings" aria-expanded="false" aria-controls="settings-panel" title="Habitat settings"><span aria-hidden="true">⚙</span> <span>Field</span></button></div>
+      </div>
+      <div class="footline"><span id="hint">Move or touch to attract fireflies.</span><span class="edition">AN INTERACTIVE NOCTURNAL STUDY / 01</span></div>
+      <div id="settings-panel" class="settings-panel" hidden>
+        <label for="population">Colony size <output id="population-value">72</output></label><input id="population" type="range" min="12" max="180" step="1" value="72">
+        <label for="wind">Breeze <output id="wind-value">Gentle</output></label><input id="wind" type="range" min="0" max="100" value="28">
+        <button id="reset">Reset habitat <span aria-hidden="true">↺</span></button>
+      </div>
+    </section>
+    <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
